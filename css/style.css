@@ -1,0 +1,122 @@
+/* ── Reset & base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #f5f0eb;          /* warm parchment */
+  color: #2b2420;                     /* deep warm brown */
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  padding: 2rem 1.25rem;
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.card {
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+  padding: 3rem 2rem;
+  background: #fdf9f5;
+  border-radius: 2px;
+  box-shadow: 0 2px 24px rgba(80, 50, 30, 0.10);
+}
+
+/* ── Logo heading ─────────────────────────────────────────── */
+.logo {
+  font-family: 'Cinzel', serif;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 7vw, 2.4rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #2b2420;
+  line-height: 1.1;
+
+  /* subtle gold shimmer using CSS gradient text */
+  background: linear-gradient(
+    135deg,
+    #3a2a1e 0%,
+    #7a5c3a 40%,
+    #c49a5a 55%,
+    #7a5c3a 70%,
+    #3a2a1e 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Divider ──────────────────────────────────────────────── */
+.rule {
+  width: 3rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #c49a5a, transparent);
+  margin: 1.6rem auto 1.5rem;
+}
+
+/* ── Address ──────────────────────────────────────────────── */
+address {
+  font-style: normal;
+}
+
+.addr {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #5a4030;
+  letter-spacing: 0.04em;
+  margin-bottom: 1.6rem;
+}
+
+/* ── Tap-to-call ──────────────────────────────────────────── */
+.phone {
+  display: inline-block;
+  font-family: 'Lato', sans-serif;
+  font-weight: 400;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: #fdf9f5;
+  background: #3a2a1e;
+  text-decoration: none;
+  padding: 0.85rem 2.2rem;
+  border-radius: 2px;
+
+  /* large touch target */
+  min-height: 52px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto;
+
+  transition: background 0.18s ease, transform 0.1s ease;
+}
+
+.phone:active {
+  background: #5a3a20;
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .phone:hover {
+    background: #5a3a20;
+  }
+}
+
+/* ── Wider screens: a touch more breathing room ───────────── */
+@media (min-width: 480px) {
+  .card {
+    padding: 4rem 3rem;
+  }
+}
